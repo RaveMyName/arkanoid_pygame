@@ -24,17 +24,31 @@ FIELD_RIGHT = FIELD_LEFT + FIELD_COLS * BRICK_WIDTH
 
 # --- Paddle, Ball -----------------------------------------------------------
 PADDLE_WIDTH, PADDLE_HEIGHT = 100, 12
+PADDLE_MIN_WIDTH = PADDLE_WIDTH // 2
+PADDLE_MAX_WIDTH = PADDLE_WIDTH * 2
 PADDLE_SPEED = 7
 
 BALL_RADIUS = 8
 BALL_SPEED_X = 4
 BALL_SPEED_Y = -5
+BALL_SPEED_UP_FACTOR = 1.25
+BALL_SPEED_DOWN_FACTOR = 0.8
+MIN_BALL_SPEED_COMPONENT = 2
+MAX_BALL_SPEED_COMPONENT = 10
 SLIDE_FACTOR = 0.8
 MAX_BALL_SPEED_X = 8
 
 # --- Bonuses ---------------------------------------------------------------------
 BONUS_PROBABILITY = 0.3  
-BONUS_TYPES = ["extend", "multiball", "laser", "extra_life"]
+BONUS_TYPES = [
+    "extend",
+    "multiball",
+    "laser",
+    "extra_life",
+    "shrink",
+    "speed_up",
+    "speed_down",
+]
 
 # --- Visuals -----------------------------------------------------------
 TRAIL_LENGTH = 6  
@@ -55,6 +69,7 @@ YELLOW = (255, 255, 0)
 GREEN = (0, 255, 0)
 CYAN = (0, 255, 255)
 MAGENTA = (255, 0, 255)
+BLUE = (70, 140, 255)
 PADDLE_COLOR = CYAN
 BALL_COLOR = WHITE
 

@@ -1,28 +1,56 @@
 # PyGame Arkanoid
 
-## Requirements
+This repository extends the workshop Arkanoid project with three additional
+power-ups. Bricks can drop them alongside the original bonuses, each one has a
+distinct icon and color, and the effect is applied when the paddle catches it.
 
-You'll need
+![All Arkanoid power-ups displayed in the game](docs/powerups.png)
 
-1. Git
-1. Python3 for your system
-1. Python VENV (installs with Python)
+## New power-ups
 
-To check, you can use commands listed below. If you'll get a "Command not found" error instead of the version, that means you don't have a certain tool installed correctly, so you'll need to reinstall it.
+| Power-up | Icon | Color | Effect |
+| --- | --- | --- | --- |
+| Paddle Shrink | `S` | Red | Reduces the paddle width, down to a safe minimum. |
+| Ball Speed Up | `+` | Orange | Increases the velocity of every active ball. |
+| Ball Speed Down | `-` | Blue | Decreases the velocity of every active ball without allowing it to stop. |
 
-1. `git -v` - to check your git.
-1. `python3 --version` - to check your Python. Version 3.11+ is recommended. Older versions are ok, but it's not guaranteed that the game will run on older versions.
+The original power-ups are still available:
 
-## Installation and local run
+| Power-up | Icon | Effect |
+| --- | --- | --- |
+| Extend | `E` | Makes the paddle wider. |
+| Multiball | `M` | Adds another ball. |
+| Laser | `L` | Enables laser shots with `Space`. |
+| Extra life | `1` | Adds one life. |
 
-1. Clone this repo: `git clone https://github.com/uptothetop/arkanoid_pygame.git`
-1. Go to the app's folder: `cd arkanoid_pygame`
-1. Set up your virtual env (venv): `python3 -m venv env`
-1. АActivate your venv: 
-    1. OSX, Linux, Unix systems: `source env/bin/activate`
-    1. For Windows use Powershell: `.\venv\bin\Activate.ps1`
-1. After activation there will be venv name in brackets in your terminal, for example `(env)`
-1. Install dependencies: `pip install -r requirements.txt`
-1. Run the app: `python3 main.py`
+## Run the game
 
-After that you should see an empty window titled as "Arkanoid" - that means that you've installed everything correctly
+Python 3.11 or newer is recommended.
+
+```powershell
+git clone https://github.com/RaveMyName/arkanoid_pygame.git
+cd arkanoid_pygame
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python main.py
+```
+
+Use the left and right arrow keys to move the paddle. Press `Space` after
+collecting the laser power-up.
+
+## Run the tests
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+The tests verify that all three new bonuses can spawn, have unique visual
+definitions, and apply their effects correctly. They also check the minimum
+paddle width and ball-speed limits.
+
+## Attribution
+
+Based on the workshop project
+[uptothetop/arkanoid_pygame](https://github.com/uptothetop/arkanoid_pygame).
+The original license is included in this repository.

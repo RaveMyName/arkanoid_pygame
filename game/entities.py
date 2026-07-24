@@ -32,14 +32,21 @@ class Paddle:
             self.rect.right = cfg.FIELD_RIGHT
 
     def extend(self) -> None:
-        if not self.extended:
-            self.rect.width *= 2
-            self.extended = True
+        self._set_width(self.rect.width * 2)
 
     def shrink(self) -> None:
-        if self.extended:
-            self.rect.width //= 2
-            self.extended = False
+        self._set_width(self.rect.width // 2)
+
+    def _set_width(self, width: int) -> None:
+        """Resize the paddle without moving its center or leaving the field."""
+        center_x = self.rect.centerx
+        self.rect.width = max(cfg.PADDLE_MIN_WIDTH, min(width, cfg.PADDLE_MAX_WIDTH))
+        self.rect.centerx = center_x
+        if self.rect.left < cfg.FIELD_LEFT:
+            self.rect.left = cfg.FIELD_LEFT
+        if self.rect.right > cfg.FIELD_RIGHT:
+            self.rect.right = cfg.FIELD_RIGHT
+        self.extended = self.rect.width > cfg.PADDLE_WIDTH
 
     def draw(self, screen: pygame.Surface) -> None:
         pygame.draw.rect(screen, cfg.PADDLE_COLOR, self.rect, border_radius=5)
@@ -111,6 +118,9 @@ class Bonus:
         "multiball": {"color": cfg.MAGENTA, "letter": "M"},
         "laser": {"color": cfg.YELLOW, "letter": "L"},
         "extra_life": {"color": cfg.CYAN, "letter": "1"},
+        "shrink": {"color": cfg.RED, "letter": "S"},
+        "speed_up": {"color": cfg.ORANGE, "letter": "+"},
+        "speed_down": {"color": cfg.BLUE, "letter": "-"},
     }
 
     _label_font: pygame.font.Font | None = None  # Lazy Creation

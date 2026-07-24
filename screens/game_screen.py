@@ -3,6 +3,8 @@
 Contains all the game logic and physics
 """
 
+import math
+
 import pygame
 
 import game.audio as audio
@@ -13,6 +15,23 @@ from game.particles import Particle, draw_particles, spawn_burst, update_particl
 from game.states import GameState
 
 LASER_COOLDOWN = 300 # msec
+
+
+def _scale_velocity(value: int, factor: float) -> int:
+    """Scale one velocity component while preserving its direction."""
+    if value == 0:
+        return 0
+
+    magnitude = abs(value)
+    if factor > 1:
+        scaled = math.ceil(magnitude * factor)
+    else:
+        scaled = math.floor(magnitude * factor)
+    scaled = max(
+        cfg.MIN_BALL_SPEED_COMPONENT,
+        min(scaled, cfg.MAX_BALL_SPEED_COMPONENT),
+    )
+    return scaled if value > 0 else -scaled
 
 
 def _new_ball(paddle: Paddle) -> Ball:
@@ -103,6 +122,16 @@ def _apply_bonus(bonus_type: str, paddle: Paddle, balls: list[Ball], lives: int)
         paddle.laser = True
     elif bonus_type == "extra_life":
         lives += 1
+    elif bonus_type == "shrink":
+        paddle.shrink()
+    elif bonus_type == "speed_up":
+        for ball in balls:
+            ball.vx = _scale_velocity(ball.vx, cfg.BALL_SPEED_UP_FACTOR)
+            ball.vy = _scale_velocity(ball.vy, cfg.BALL_SPEED_UP_FACTOR)
+    elif bonus_type == "speed_down":
+        for ball in balls:
+            ball.vx = _scale_velocity(ball.vx, cfg.BALL_SPEED_DOWN_FACTOR)
+            ball.vy = _scale_velocity(ball.vy, cfg.BALL_SPEED_DOWN_FACTOR)
     return lives
 
 
